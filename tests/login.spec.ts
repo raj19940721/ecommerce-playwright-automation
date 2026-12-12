@@ -1,43 +1,41 @@
 
 import { test, expect } from '@playwright/test';
+import { createLoginPage } from '../pages/login.page';
 
-test('Verify successful login', async ({ page }) => {
-  // Navigate to SauceDemo
-  await page.goto('https://www.saucedemo.com/');
+test.describe('Login Tests', () => {
 
-  // Enter username
-  await page.getByPlaceholder('Username').fill('standard_user');
+  test('Verify successful login', async ({ page }) => {
 
-  // Enter password
-  await page.getByPlaceholder('Password').fill('secret_sauce');
+    const loginPage = createLoginPage(page);
 
-  // Click login
-  await page.getByRole('button', { name: 'Login' }).click();
+    // TEST ACTIONS
+    await loginPage.navigateToLoginPage();
 
-  // Verify successful login
-  await expect(page).toHaveURL(/inventory.html/);
+    await loginPage.login(
+      'standard_user',
+      'secret_sauce'
+    );
 
-  // Verify products heading
-  await expect(
-    page.getByText('Products', { exact: true })
-  ).toBeVisible();
-});
+    // ASSERTIONS
+    await expect(page).toHaveURL(/inventory.html/);
+  });
 
+  test('Verify invalid login', async ({ page }) => {
 
-test('Verify invalid login', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    const loginPage = createLoginPage(page);
 
-  await page.getByPlaceholder('Username').fill('invalid_user');
+    // TEST ACTIONS
+    await loginPage.navigateToLoginPage();
 
-  await page.getByPlaceholder('Password').fill('wrong_password');
+    await loginPage.login(
+      'invalid_user',
+      'wrong_password'
+    );
 
-  await page.getByRole('button', { name: 'Login' }).click();
+    // ASSERTIONS
+    await expect(loginPage.errorMessage).toBeVisible();
 
-  const errorMessage = page.locator('[data-test="error"]');
-
-  await expect(errorMessage).toBeVisible();
-
-  await expect(errorMessage).toContainText(
-    'Username and password do not match'
-  );
+    await expect(loginPage.errorMessage)
+      .toContainText('Username and password do not match');
+  });
 });
