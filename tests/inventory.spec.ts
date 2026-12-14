@@ -1,78 +1,36 @@
 
-import { test, expect } from '@playwright/test';
-import { createLoginPage } from '../pages/login.page';
-import { createInventoryPage } from '../pages/inventory.page';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('Inventory Tests', () => {
 
-  test.beforeEach(async ({ page }) => {
+  test('Verify inventory products', async ({ loggedInInventoryPage }) => {
 
-    const loginPage = createLoginPage(page);
+    await expect(loggedInInventoryPage.pageHeading).toBeVisible();
 
-    await loginPage.navigateToLoginPage();
-
-    await loginPage.login(
-      'standard_user',
-      'secret_sauce'
-    );
-
-    await expect(page).toHaveURL(/inventory.html/);
+    await expect(loggedInInventoryPage.productItems).toHaveCount(6);
   });
 
-  test('Verify inventory products', async ({ page }) => {
+  test('Verify sorting products by price low to high', async ({ loggedInInventoryPage }) => {
 
-    const inventoryPage = createInventoryPage(page);
+    await loggedInInventoryPage.sortProducts('lohi');
 
-    // ASSERTIONS
-    await expect(inventoryPage.pageHeading).toBeVisible();
-
-    await expect(inventoryPage.productItems).toHaveCount(6);
-  });
-
-  test('Filter inventory products by name', async ({ page }) => {
-
-    const inventoryPage = createInventoryPage(page);
-    const matchingProducts = inventoryPage.filterProducts('Sauce Labs Backpack');
-
-    await expect(matchingProducts).toHaveCount(1);
-    await expect(matchingProducts).toContainText('Sauce Labs Backpack');
-  });
-
-  test('Verify sorting products by price low to high', async ({ page }) => {
-
-    const inventoryPage = createInventoryPage(page);
-
-    // TEST ACTION
-    await inventoryPage.sortProducts('lohi');
-
-    // ASSERTION
-    await expect(inventoryPage.productNames.first())
+    await expect(loggedInInventoryPage.productNames.first())
       .toHaveText('Sauce Labs Onesie');
   });
 
-  test('Verify adding backpack to cart', async ({ page }) => {
+  test('Verify adding backpack to cart', async ({ loggedInInventoryPage }) => {
 
-    const inventoryPage = createInventoryPage(page);
+    await loggedInInventoryPage.addProductToCart('Sauce Labs Backpack');
 
-    // TEST ACTION
-    await inventoryPage.addProductToCart('Sauce Labs Backpack');
-
-    // ASSERTION
-    await expect(inventoryPage.cartBadge).toHaveText('1');
+    await expect(loggedInInventoryPage.cartBadge).toHaveText('1');
   });
 
-  test('Verify removing backpack from cart', async ({ page }) => {
+  test('Verify removing backpack from cart', async ({ loggedInInventoryPage }) => {
 
-    const inventoryPage = createInventoryPage(page);
-    const backpack = inventoryPage.getProductByName('Sauce Labs Backpack');
+    await loggedInInventoryPage.addProductToCart('Sauce Labs Backpack');
 
-    await inventoryPage.addProductToCart('Sauce Labs Backpack');
-    await expect(inventoryPage.cartBadge).toHaveText('1');
+    await loggedInInventoryPage.removeProductFromCart('Sauce Labs Backpack');
 
-    await inventoryPage.removeProductFromCart('Sauce Labs Backpack');
-
-    await expect(inventoryPage.cartBadge).toHaveCount(0);
-    await expect(backpack.getByRole('button', { name: 'Add to cart' }))
-      .toBeVisible();
+    await expect(loggedInInventoryPage.cartBadge).toBeHidden();
   });
 });

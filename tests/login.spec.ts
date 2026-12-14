@@ -1,38 +1,20 @@
-
-import { test, expect } from '@playwright/test';
-import { createLoginPage } from '../pages/login.page';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('Login Tests', () => {
 
-  test('Verify successful login', async ({ page }) => {
-
-    const loginPage = createLoginPage(page);
-
-    // TEST ACTIONS
+  test('Verify successful login', async ({ loginPage, page }) => {
     await loginPage.navigateToLoginPage();
 
-    await loginPage.login(
-      'standard_user',
-      'secret_sauce'
-    );
+    await loginPage.login('standard_user', 'secret_sauce');
 
-    // ASSERTIONS
     await expect(page).toHaveURL(/inventory.html/);
   });
 
-  test('Verify invalid login', async ({ page }) => {
-
-    const loginPage = createLoginPage(page);
-
-    // TEST ACTIONS
+  test('Verify invalid login', async ({ loginPage }) => {
     await loginPage.navigateToLoginPage();
 
-    await loginPage.login(
-      'invalid_user',
-      'wrong_password'
-    );
+    await loginPage.login('invalid_user', 'wrong_password');
 
-    // ASSERTIONS
     await expect(loginPage.errorMessage).toBeVisible();
 
     await expect(loginPage.errorMessage)
