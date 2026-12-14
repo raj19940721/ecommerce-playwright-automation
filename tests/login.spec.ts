@@ -1,11 +1,15 @@
 import { test, expect } from '../fixtures/test-fixtures';
+import { testUsers } from '../utils/test-data';
 
 test.describe('Login Tests', () => {
 
   test('Verify successful login', async ({ loginPage, page }) => {
     await loginPage.navigateToLoginPage();
 
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(
+      testUsers.standardUser.username,
+      testUsers.standardUser.password
+    );
 
     await expect(page).toHaveURL(/inventory.html/);
   });
@@ -13,7 +17,10 @@ test.describe('Login Tests', () => {
   test('Verify invalid login', async ({ loginPage }) => {
     await loginPage.navigateToLoginPage();
 
-    await loginPage.login('invalid_user', 'wrong_password');
+    await loginPage.login(
+      testUsers.invalidUser.username,
+      testUsers.invalidUser.password
+    );
 
     await expect(loginPage.errorMessage).toBeVisible();
 

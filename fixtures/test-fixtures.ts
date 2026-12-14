@@ -3,6 +3,7 @@ import { test as base, expect } from '@playwright/test';
 
 import { createLoginPage } from '../pages/login.page';
 import { createInventoryPage } from '../pages/inventory.page';
+import { testUsers } from '../utils/test-data';
 
 // 1. Define custom fixture types
 type AppFixtures = {
@@ -33,7 +34,10 @@ export const test = base.extend<AppFixtures>({
     const login = createLoginPage(page);
 
     await login.navigateToLoginPage();
-    await login.login('standard_user', 'secret_sauce');
+    await login.login(
+      testUsers.standardUser.username,
+      testUsers.standardUser.password
+    );
 
     await expect(page).toHaveURL(/inventory.html/);
 
