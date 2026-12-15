@@ -53,7 +53,11 @@ npx playwright test --headed --project=chromium
 - Homepage elements and page title
 - Successful login with valid credentials
 - Invalid login error handling
+- Inventory product visibility and cart actions
+- Inventory sorting by price and product name
 - Playwright documentation page smoke tests
+- File uploads and downloads
+- Dialogs, frames, keyboard, mouse, and window interactions
 
 ## Reports and Traces
 
@@ -71,10 +75,15 @@ Failed test retries capture traces. Test artifacts are stored in `test-results/`
 
 ```text
 .
+|-- fixtures/
+|   `-- test-fixtures.ts
+|-- pages/
+|   `-- *.page.ts
 |-- tests/
-|   |-- example.spec.ts
-|   |-- homepage.spec.ts
-|   `-- login.spec.ts
+|   `-- *.spec.ts
+|-- utils/
+|   |-- helpers.ts
+|   `-- test-data.ts
 |-- playwright.config.ts
 |-- package.json
 `-- README.md

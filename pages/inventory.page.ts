@@ -55,6 +55,10 @@ export const createInventoryPage = (page: Page) => {
     return await productNames.first().textContent();
   };
 
+  const getLastProductName = async (): Promise<string | null> => {
+    return await productNames.last().textContent();
+  };
+
   // 3. RETURN REUSABLE METHODS AND LOCATORS
   return {
     pageHeading,
@@ -68,5 +72,6 @@ export const createInventoryPage = (page: Page) => {
     addProductToCart,
     removeProductFromCart,
     getFirstProductName,
+    getLastProductName,
   };
 };
