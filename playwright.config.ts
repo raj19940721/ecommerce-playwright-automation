@@ -2,11 +2,7 @@ import "dotenv/config";
 import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
-const apiBaseURL = process.env.API_BASE_URL;
-
-if (!apiBaseURL) {
-  throw new Error("API_BASE_URL is not defined. Please check your .env file.");
-}
+const apiBaseURL = process.env.API_BASE_URL ?? "https://dummyjson.com";
 
 export default defineConfig({
   testDir: "./tests",

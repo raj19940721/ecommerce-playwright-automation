@@ -72,20 +72,20 @@ channel and Desktop Chrome device settings.
 
 ## Test Coverage
 
-| Area | Test file | Coverage |
-| --- | --- | --- |
-| Homepage | `tests/homepage.spec.ts` | SauceDemo title, username/password inputs, and login button |
-| Authentication | `tests/login.spec.ts` | Successful login and invalid-login error handling |
-| Inventory | `tests/inventory.spec.ts` | Product count, cart add/remove, and price/name sorting |
-| Products API | `tests/api/products.api.spec.ts` | GET all/by ID/search, POST, PUT, PATCH, DELETE, invalid-data behavior, and JSON content type |
-| JavaScript dialogs | `tests/dialogs.spec.ts` | Alert, confirm accept/dismiss, and prompt handling |
-| Frames | `tests/frames.spec.ts` | Heading verification inside a DemoQA frame |
-| File upload | `tests/file-upload.spec.ts` | Upload `test-data/sample.txt` and verify the result |
-| File download | `tests/file-download.spec.ts` | Download the first file and save it under `test-results/` |
-| Keyboard | `tests/keyboard.spec.ts` | Character keys, Escape, and text entry |
-| Mouse | `tests/mouse.spec.ts` | Hover and double-click interactions |
-| Windows | `tests/windows.spec.ts` | New browser-context tab and popup window handling |
-| Utilities | `tests/utils.spec.ts` | Unique email and username generation |
+| Area               | Test file                        | Coverage                                                                                     |
+| ------------------ | -------------------------------- | -------------------------------------------------------------------------------------------- |
+| Homepage           | `tests/homepage.spec.ts`         | SauceDemo title, username/password inputs, and login button                                  |
+| Authentication     | `tests/login.spec.ts`            | Successful login and invalid-login error handling                                            |
+| Inventory          | `tests/inventory.spec.ts`        | Product count, cart add/remove, and price/name sorting                                       |
+| Products API       | `tests/api/products.api.spec.ts` | GET all/by ID/search, POST, PUT, PATCH, DELETE, invalid-data behavior, and JSON content type |
+| JavaScript dialogs | `tests/dialogs.spec.ts`          | Alert, confirm accept/dismiss, and prompt handling                                           |
+| Frames             | `tests/frames.spec.ts`           | Heading verification inside a DemoQA frame                                                   |
+| File upload        | `tests/file-upload.spec.ts`      | Upload `test-data/sample.txt` and verify the result                                          |
+| File download      | `tests/file-download.spec.ts`    | Download the first file and save it under `test-results/`                                    |
+| Keyboard           | `tests/keyboard.spec.ts`         | Character keys, Escape, and text entry                                                       |
+| Mouse              | `tests/mouse.spec.ts`            | Hover and double-click interactions                                                          |
+| Windows            | `tests/windows.spec.ts`          | New browser-context tab and popup window handling                                            |
+| Utilities          | `tests/utils.spec.ts`            | Unique email and username generation                                                         |
 
 The API suite uses the `request` fixture supplied by Playwright. The
 `createProductsApi` helper sends requests to `/products`, `/products/search`,
@@ -104,10 +104,10 @@ response shapes.
 
 SauceDemo credentials are defined in `utils/test-data.ts`:
 
-| User | Username | Password |
-| --- | --- | --- |
-| Standard user | `standard_user` | `secret_sauce` |
-| Invalid user | `invalid_user` | `wrong_password` |
+| User          | Username        | Password         |
+| ------------- | --------------- | ---------------- |
+| Standard user | `standard_user` | `secret_sauce`   |
+| Invalid user  | `invalid_user`  | `wrong_password` |
 
 The upload test uses `test-data/sample.txt`. API product payloads, IDs,
 search keywords, and invalid payload examples are also stored in
