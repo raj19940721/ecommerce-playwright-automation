@@ -1,22 +1,31 @@
-import { defineConfig, devices } from '@playwright/test';
+import "dotenv/config";
+import process from "node:process";
+import { defineConfig, devices } from "@playwright/test";
+
+const apiBaseURL = process.env.API_BASE_URL;
+
+if (!apiBaseURL) {
+  throw new Error("API_BASE_URL is not defined. Please check your .env file.");
+}
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   fullyParallel: false,
   workers: 1,
 
-  reporter: 'html',
+  reporter: "html",
 
   use: {
-    channel: 'chrome',
+    channel: "chrome",
     headless: true,
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
+    baseURL: apiBaseURL,
   },
 
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
   ],
 });

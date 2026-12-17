@@ -1,5 +1,4 @@
-
-import { randomUUID } from 'crypto';
+import { randomUUID } from "crypto";
 
 // Generate unique test email
 export const generateTestEmail = (): string => {

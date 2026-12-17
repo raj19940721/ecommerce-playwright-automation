@@ -1,15 +1,14 @@
-
-import { Page } from '@playwright/test';
+import { Page } from "@playwright/test";
 
 export const createFileDownloadPage = (page: Page) => {
-  const downloadLinks = page.locator('.example a');
+  const downloadLinks = page.locator(".example a");
 
   const navigateToDownloadPage = async () => {
-    await page.goto('https://the-internet.herokuapp.com/download');
+    await page.goto("https://the-internet.herokuapp.com/download");
   };
 
   const downloadFirstFile = async () => {
-    const downloadPromise = page.waitForEvent('download');
+    const downloadPromise = page.waitForEvent("download");
 
     await downloadLinks.first().click();
 

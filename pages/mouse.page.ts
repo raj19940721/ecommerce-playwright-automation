@@ -1,12 +1,11 @@
-
-import { Page } from '@playwright/test';
+import { Page } from "@playwright/test";
 
 export const createMousePage = (page: Page) => {
-  const firstFigure = page.locator('.figure').first();
-  const firstFigureCaption = firstFigure.locator('.figcaption');
+  const firstFigure = page.locator(".figure").first();
+  const firstFigureCaption = firstFigure.locator(".figcaption");
 
   const navigateToMousePage = async () => {
-    await page.goto('https://the-internet.herokuapp.com/hovers');
+    await page.goto("https://the-internet.herokuapp.com/hovers");
   };
 
   const hoverOnFirstFigure = async () => {

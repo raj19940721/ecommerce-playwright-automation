@@ -1,23 +1,17 @@
+import { test, expect } from "@playwright/test";
 
-import { test, expect } from '@playwright/test';
+import { generateTestEmail, generateTestUsername } from "../utils/helpers";
 
-import {
-  generateTestEmail,
-  generateTestUsername,
-} from '../utils/helpers';
-
-test.describe('Utility Function Tests', () => {
-
-  test('Generate unique test email', async () => {
+test.describe("Utility Function Tests", () => {
+  test("Generate unique test email", async () => {
     const email = generateTestEmail();
 
-    expect(email).toContain('@example.com');
+    expect(email).toContain("@example.com");
   });
 
-  test('Generate unique username', async () => {
+  test("Generate unique username", async () => {
     const username = generateTestUsername();
 
     expect(username).toMatch(/^user_[a-f0-9-]{8}$/);
   });
-
 });

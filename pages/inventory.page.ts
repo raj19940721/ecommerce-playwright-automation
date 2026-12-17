@@ -1,24 +1,18 @@
-
-import { Page } from '@playwright/test';
+import { Page } from "@playwright/test";
 
 export const createInventoryPage = (page: Page) => {
-
   // 1. PAGE LOCATORS
-  const pageHeading = page.getByText('Products', {
+  const pageHeading = page.getByText("Products", {
     exact: true,
   });
 
-  const productItems = page.locator('.inventory_item');
+  const productItems = page.locator(".inventory_item");
 
-  const productNames = page.locator('.inventory_item_name');
+  const productNames = page.locator(".inventory_item_name");
 
-  const sortDropdown = page.locator(
-    '[data-test="product-sort-container"]'
-  );
+  const sortDropdown = page.locator('[data-test="product-sort-container"]');
 
-  const cartBadge = page.locator(
-    '[data-test="shopping-cart-badge"]'
-  );
+  const cartBadge = page.locator('[data-test="shopping-cart-badge"]');
 
   // 2. PAGE ACTIONS
   const sortProducts = async (option: string) => {
@@ -38,17 +32,21 @@ export const createInventoryPage = (page: Page) => {
   const addProductToCart = async (productName: string) => {
     const product = getProductByName(productName);
 
-    await product.getByRole('button', {
-      name: 'Add to cart',
-    }).click();
+    await product
+      .getByRole("button", {
+        name: "Add to cart",
+      })
+      .click();
   };
 
   const removeProductFromCart = async (productName: string) => {
     const product = getProductByName(productName);
 
-    await product.getByRole('button', {
-      name: 'Remove',
-    }).click();
+    await product
+      .getByRole("button", {
+        name: "Remove",
+      })
+      .click();
   };
 
   const getFirstProductName = async () => {

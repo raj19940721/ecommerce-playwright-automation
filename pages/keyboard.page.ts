@@ -1,12 +1,11 @@
-
-import { Page } from '@playwright/test';
+import { Page } from "@playwright/test";
 
 export const createKeyboardPage = (page: Page) => {
-  const inputField = page.locator('#target');
-  const result = page.locator('#result');
+  const inputField = page.locator("#target");
+  const result = page.locator("#result");
 
   const navigateToKeyboardPage = async () => {
-    await page.goto('https://the-internet.herokuapp.com/key_presses');
+    await page.goto("https://the-internet.herokuapp.com/key_presses");
   };
 
   const pressKey = async (key: string) => {

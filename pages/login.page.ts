@@ -1,21 +1,19 @@
-
-import { Page } from '@playwright/test';
+import { Page } from "@playwright/test";
 
 export const createLoginPage = (page: Page) => {
-
   // 1. PAGE LOCATORS
-  const usernameInput = page.getByPlaceholder('Username');
-  const passwordInput = page.getByPlaceholder('Password');
+  const usernameInput = page.getByPlaceholder("Username");
+  const passwordInput = page.getByPlaceholder("Password");
 
-  const loginButton = page.getByRole('button', {
-    name: 'Login',
+  const loginButton = page.getByRole("button", {
+    name: "Login",
   });
 
   const errorMessage = page.locator('[data-test="error"]');
 
   // 2. PAGE ACTIONS
   const navigateToLoginPage = async () => {
-    await page.goto('https://www.saucedemo.com/');
+    await page.goto("https://www.saucedemo.com/");
   };
 
   const enterUsername = async (username: string) => {

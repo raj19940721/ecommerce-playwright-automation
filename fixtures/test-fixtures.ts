@@ -1,9 +1,8 @@
+import { test as base, expect } from "@playwright/test";
 
-import { test as base, expect } from '@playwright/test';
-
-import { createLoginPage } from '../pages/login.page';
-import { createInventoryPage } from '../pages/inventory.page';
-import { testUsers } from '../utils/test-data';
+import { createLoginPage } from "../pages/login.page";
+import { createInventoryPage } from "../pages/inventory.page";
+import { testUsers } from "../utils/test-data";
 
 // 1. Define custom fixture types
 type AppFixtures = {
@@ -14,7 +13,6 @@ type AppFixtures = {
 
 // 2. Extend Playwright's built-in test
 export const test = base.extend<AppFixtures>({
-
   // 3. Login Page fixture
   loginPage: async ({ page }, use) => {
     const login = createLoginPage(page);
@@ -36,7 +34,7 @@ export const test = base.extend<AppFixtures>({
     await login.navigateToLoginPage();
     await login.login(
       testUsers.standardUser.username,
-      testUsers.standardUser.password
+      testUsers.standardUser.password,
     );
 
     await expect(page).toHaveURL(/inventory.html/);
