@@ -7,12 +7,12 @@ const apiBaseURL = process.env.API_BASE_URL ?? "https://dummyjson.com";
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: false,
-  workers: 1,
+  workers: process.env.CI ? 2 : 1,
 
   reporter: "html",
 
   use: {
-    channel: "chrome",
+    ...(process.env.CI ? {} : { channel: "chrome" }),
     headless: true,
     trace: "on-first-retry",
     baseURL: apiBaseURL,
