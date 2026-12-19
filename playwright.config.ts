@@ -19,11 +19,9 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: false,
   workers: process.env.CI ? 2 : 1,
-
   reporter: "html",
 
   use: {
-    ...(process.env.CI ? {} : { channel: "chrome" }),
     headless: true,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
@@ -34,7 +32,22 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(process.env.CI ? {} : { channel: "chrome" }),
+      },
+    },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+      },
+    },
+    {
+      name: "webkit",
+      use: {
+        ...devices["Desktop Safari"],
+      },
     },
   ],
 });
