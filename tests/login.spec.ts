@@ -1,30 +1,20 @@
 import { test, expect } from "../fixtures/test-fixtures";
-import { testUsers } from "../utils/test-data";
+import users from "../test-data/users.json";
 
-test.describe("Login Tests", () => {
-  test("Verify successful login", async ({ loginPage, page }) => {
-    await loginPage.navigateToLoginPage();
+test.describe("Data-Driven Login Tests", () => {
+  for (const user of users) {
+    test(`Login: ${user.scenario}`, async ({ loginPage, page }) => {
+      await loginPage.navigateToLoginPage();
 
-    await loginPage.login(
-      testUsers.standardUser.username,
-      testUsers.standardUser.password,
-    );
+      await loginPage.login(user.username, user.password);
 
-    await expect(page).toHaveURL(/inventory.html/);
-  });
+      if (user.expectedResult === "success") {
+        await expect(page).toHaveURL(/inventory.html/);
+      } else {
+        await expect(loginPage.errorMessage).toBeVisible();
 
-  test("Verify invalid login", async ({ loginPage }) => {
-    await loginPage.navigateToLoginPage();
-
-    await loginPage.login(
-      testUsers.invalidUser.username,
-      testUsers.invalidUser.password,
-    );
-
-    await expect(loginPage.errorMessage).toBeVisible();
-
-    await expect(loginPage.errorMessage).toContainText(
-      "Username and password do not match",
-    );
-  });
+        await expect(loginPage.errorMessage).toContainText(user.expectedError!);
+      }
+    });
+  }
 });

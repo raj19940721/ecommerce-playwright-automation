@@ -16,7 +16,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "crypto": "^1.0.1",

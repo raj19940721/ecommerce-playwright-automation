@@ -284,14 +284,19 @@ test.describe("Network Interception Tests", () => {
     await page.route("**/products", async (route) => {
       const request = route.request();
 
-      // Validate request method
       expect(request.method()).toBe("GET");
 
       interceptedRequest = true;
 
-      // Allow the original request to reach the backend
       await route.continue();
     });
+
+    // Wait for the actual API response
+    const responsePromise = page.waitForResponse(
+      (response) =>
+        response.url() === "https://dummyjson.com/products" &&
+        response.request().method() === "GET",
+    );
 
     // Load practice frontend
     await page.setContent(`
@@ -303,20 +308,29 @@ test.describe("Network Interception Tests", () => {
 
         <script>
           async function loadProducts() {
-            const response = await fetch(
-              'https://dummyjson.com/products'
-            );
+            try {
+              const response = await fetch(
+                'https://dummyjson.com/products'
+              );
 
-            const data = await response.json();
+              if (!response.ok) {
+                throw new Error('Unable to load products');
+              }
 
-            const productList =
-              document.querySelector('#products');
+              const data = await response.json();
 
-            data.products.forEach((product) => {
-              const item = document.createElement('li');
-              item.textContent = product.title;
-              productList.appendChild(item);
-            });
+              const productList =
+                document.querySelector('#products');
+
+              data.products.forEach((product) => {
+                const item = document.createElement('li');
+                item.textContent = product.title;
+                productList.appendChild(item);
+              });
+            } catch (error) {
+              document.querySelector('#products').textContent =
+                'Unable to load products';
+            }
           }
 
           loadProducts();
@@ -325,10 +339,15 @@ test.describe("Network Interception Tests", () => {
     </html>
   `);
 
-    // Verify real API products are displayed
+    const response = await responsePromise;
+
+    // Verify actual API response
+    expect(response.status()).toBe(200);
+
+    // Verify products are displayed
     await expect(page.locator("#products li").first()).toBeVisible();
 
-    // Verify request was intercepted
+    // Verify request interception
     expect(interceptedRequest).toBe(true);
   });
 

@@ -1,0 +1,15 @@
+[
+  {
+    "scenario": "Valid standard user",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expectedResult": "success"
+  },
+  {
+    "scenario": "Invalid user",
+    "username": "invalid_user",
+    "password": "wrong_password",
+    "expectedResult": "failure",
+    "expectedError": "Username and password do not match"
+  }
+]
