@@ -17,8 +17,10 @@ if (!apiBaseURL) {
 
 export default defineConfig({
   testDir: "./tests",
-  fullyParallel: false,
-  workers: process.env.CI ? 2 : 1,
+  fullyParallel: true,
+  workers: 2,
+  retries: process.env.CI ? 2 : 0,
+
   reporter: "html",
 
   use: {
