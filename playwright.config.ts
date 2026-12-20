@@ -32,24 +32,73 @@ export default defineConfig({
   },
 
   projects: [
+    // 1. Authentication setup
+    {
+      name: "setup",
+      testMatch: /auth\.setup\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(process.env.CI ? {} : { channel: "chrome" }),
+      },
+    },
+
+    // 2. Normal Chromium tests
     {
       name: "chromium",
+      testIgnore: [/auth\.setup\.ts/, /authenticated\/.*\.spec\.ts/],
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(process.env.CI ? {} : { channel: "chrome" }),
+      },
+    },
+
+    // 3. Normal Firefox tests
+    {
+      name: "firefox",
+      testIgnore: [/auth\.setup\.ts/, /authenticated\/.*\.spec\.ts/],
+      use: {
+        ...devices["Desktop Firefox"],
+      },
+    },
+
+    // 4. Normal WebKit tests
+    {
+      name: "webkit",
+      testIgnore: [/auth\.setup\.ts/, /authenticated\/.*\.spec\.ts/],
+      use: {
+        ...devices["Desktop Safari"],
+      },
+    },
+
+    // 5. Authenticated Chromium tests
+    {
+      name: "chromium-authenticated",
+      testMatch: /authenticated\/.*\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(process.env.CI ? {} : { channel: "chrome" }),
+        storageState: "playwright/.auth/user.json",
+      },
+      dependencies: ["setup"],
+    },
+
+    {
+      name: "problem-user-setup",
+      testMatch: /problem-user\.setup\.ts/,
       use: {
         ...devices["Desktop Chrome"],
         ...(process.env.CI ? {} : { channel: "chrome" }),
       },
     },
     {
-      name: "firefox",
+      name: "chromium-problem-user",
+      testMatch: /authenticated\/problem-user\.spec\.ts/,
       use: {
-        ...devices["Desktop Firefox"],
+        ...devices["Desktop Chrome"],
+        ...(process.env.CI ? {} : { channel: "chrome" }),
+        storageState: "playwright/.auth/problem-user.json",
       },
-    },
-    {
-      name: "webkit",
-      use: {
-        ...devices["Desktop Safari"],
-      },
+      dependencies: ["problem-user-setup"],
     },
   ],
 });
