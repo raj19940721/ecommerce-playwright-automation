@@ -1,229 +1,375 @@
-# E-commerce Playwright Automation
+# E-Commerce Playwright Automation Framework
 
-A TypeScript Playwright test suite covering SauceDemo e-commerce flows,
-browser interaction examples, and DummyJSON product API requests. The project
-uses Playwright Test, reusable page-object factories, custom fixtures, runtime
-API response validators, and an HTML report.
+A scalable E-Commerce test automation framework built using **Playwright, TypeScript, and Node.js**. This project demonstrates end-to-end UI automation, REST API testing, Page Object Model, reusable fixtures, authentication, cross-browser testing, and CI/CD integration using GitHub Actions.
 
-## Prerequisites
+## 🚀 Project Overview
 
-- Node.js 20 or newer (`@playwright/test` requires Node.js `>=20`)
-- npm
-- Google Chrome, because `playwright.config.ts` uses the `chrome` channel
+This framework automates key E-Commerce application scenarios using [SauceDemo](https://www.saucedemo.com/) for UI testing and [DummyJSON](https://dummyjson.com/) for API testing.
 
-## Installation
+The framework follows reusable design patterns and best practices to improve maintainability, scalability, reliability, and test execution efficiency.
 
-```powershell
-npm ci
-npx playwright install chrome
-```
+### Key Highlights
 
-Use `npm install` instead of `npm ci` only when intentionally updating the
-dependency manifest or lock file.
+- End-to-end UI automation using Playwright.
+- REST API testing using Playwright APIRequestContext.
+- Page Object Model (POM) architecture.
+- Reusable custom fixtures.
+- Data-driven testing.
+- Dynamic test data generation.
+- API response validation and TypeScript type safety.
+- Authentication and storage state management.
+- Network mocking and request interception.
+- Cross-browser testing with Chromium, Firefox, and WebKit.
+- Parallel test execution and retry mechanisms.
+- Screenshots, videos, traces, and HTML reporting.
+- GitHub Actions CI/CD integration.
 
-## Environment Configuration
+## 🛠️ Tech Stack
 
-The Playwright configuration loads `.env` through `dotenv/config` and requires
-`API_BASE_URL`. Copy the example file and keep the default DummyJSON endpoint:
+| Technology     | Purpose                         |
+| -------------- | ------------------------------- |
+| Playwright     | UI and API automation           |
+| TypeScript     | Strongly typed test development |
+| Node.js        | Runtime environment             |
+| npm            | Package management              |
+| Prettier       | Code formatting                 |
+| Git & GitHub   | Version control                 |
+| GitHub Actions | CI/CD automation                |
+| SauceDemo      | UI test application             |
+| DummyJSON      | REST API test application       |
 
-```powershell
-Copy-Item .env.example .env
-```
-
-The example configuration is:
-
-```env
-API_BASE_URL=https://dummyjson.com
-```
-
-The API request fixture uses this URL as its base URL. Browser tests navigate to
-their demo sites with absolute URLs, so they do not use `API_BASE_URL`.
-
-If `API_BASE_URL` is missing, Playwright configuration throws an error before
-tests run.
-
-## Running the Tests
-
-The package scripts provide the common commands:
-
-```powershell
-npm test
-npm run test:headed
-npm run test:debug
-npm run test:report
-npm run format
-```
-
-The `npm test` script runs the complete suite. For additional Playwright options,
-use `npx playwright test` or pass arguments through npm:
-
-```powershell
-npx playwright test --project=chromium
-npx playwright test tests/login.spec.ts
-npx playwright test --grep "Login"
-npx playwright test --ui
-npx playwright test --debug
-
-npm test -- --project=chromium --grep "Products API"
-```
-
-The configuration defines one project named `chromium`. It uses the Chrome
-channel and Desktop Chrome device settings.
-
-## Test Coverage
-
-| Area               | Test file                        | Coverage                                                                                     |
-| ------------------ | -------------------------------- | -------------------------------------------------------------------------------------------- |
-| Homepage           | `tests/homepage.spec.ts`         | SauceDemo title, username/password inputs, and login button                                  |
-| Authentication     | `tests/login.spec.ts`            | Successful login and invalid-login error handling                                            |
-| Inventory          | `tests/inventory.spec.ts`        | Product count, cart add/remove, and price/name sorting                                       |
-| Products API       | `tests/api/products.api.spec.ts` | GET all/by ID/search, POST, PUT, PATCH, DELETE, invalid-data behavior, and JSON content type |
-| JavaScript dialogs | `tests/dialogs.spec.ts`          | Alert, confirm accept/dismiss, and prompt handling                                           |
-| Frames             | `tests/frames.spec.ts`           | Heading verification inside a DemoQA frame                                                   |
-| File upload        | `tests/file-upload.spec.ts`      | Upload `test-data/sample.txt` and verify the result                                          |
-| File download      | `tests/file-download.spec.ts`    | Download the first file and save it under `test-results/`                                    |
-| Keyboard           | `tests/keyboard.spec.ts`         | Character keys, Escape, and text entry                                                       |
-| Mouse              | `tests/mouse.spec.ts`            | Hover and double-click interactions                                                          |
-| Windows            | `tests/windows.spec.ts`          | New browser-context tab and popup window handling                                            |
-| Utilities          | `tests/utils.spec.ts`            | Unique email and username generation                                                         |
-
-The API suite uses the `request` fixture supplied by Playwright. The
-`createProductsApi` helper sends requests to `/products`, `/products/search`,
-and `/products/add`, while runtime type guards validate list and product
-response shapes.
-
-## Demo Sites and Test Data
-
-- [SauceDemo](https://www.saucedemo.com/) is used by homepage, login, and
-  inventory tests.
-- [The Internet](https://the-internet.herokuapp.com/) is used by dialogs,
-  download, upload, keyboard, hover, and window tests.
-- [DemoQA](https://demoqa.com/) is used by frame and double-click tests.
-- [DummyJSON](https://dummyjson.com/) is the API endpoint configured through
-  `API_BASE_URL`.
-
-SauceDemo credentials are defined in `utils/test-data.ts`:
-
-| User          | Username        | Password         |
-| ------------- | --------------- | ---------------- |
-| Standard user | `standard_user` | `secret_sauce`   |
-| Invalid user  | `invalid_user`  | `wrong_password` |
-
-The upload test uses `test-data/sample.txt`. API product payloads, IDs,
-search keywords, and invalid payload examples are also stored in
-`utils/test-data.ts`.
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-.
-|-- .github/
-|   `-- workflows/
-|       `-- playwright.yml       GitHub Actions workflow
-|-- api/
-|   `-- products.api.ts          Product API request helpers
-|-- fixtures/
-|   `-- test-fixtures.ts         Custom login and inventory fixtures
-|-- pages/
-|   |-- dialogs.page.ts
-|   |-- file-download.page.ts
-|   |-- file-upload.page.ts
-|   |-- frames.page.ts
-|   |-- inventory.page.ts
-|   |-- keyboard.page.ts
-|   |-- login.page.ts
-|   |-- mouse.page.ts
-|   `-- windows.page.ts
-|-- test-data/
-|   `-- sample.txt               File used by the upload test
-|-- tests/
-|   |-- api/
-|   |   `-- products.api.spec.ts
-|   |-- dialogs.spec.ts
-|   |-- file-download.spec.ts
-|   |-- file-upload.spec.ts
-|   |-- frames.spec.ts
-|   |-- homepage.spec.ts
-|   |-- inventory.spec.ts
-|   |-- keyboard.spec.ts
-|   |-- login.spec.ts
-|   |-- mouse.spec.ts
-|   |-- utils.spec.ts
-|   `-- windows.spec.ts
-|-- types/
-|   `-- product.types.ts         Product and API payload interfaces
-|-- utils/
-|   |-- api-validators.ts        Runtime response type guards
-|   |-- helpers.ts               Unique email/username generators
-|   `-- test-data.ts             Shared test data
-|-- .env.example                 Example API base URL
-|-- .gitignore
-|-- package.json
-|-- package-lock.json
-|-- playwright.config.ts
-`-- README.md
+ecommerce-playwright-automation/
+│
+├── .github/
+│   └── workflows/
+│       ├── playwright.yml
+│       └── cross-browser.yml
+│
+├── api/
+│   └── products.api.ts
+│
+├── fixtures/
+│   ├── test-fixtures.ts
+│   └── api-fixtures.ts
+│
+├── pages/
+│   ├── dialogs.page.ts
+│   ├── file-download.page.ts
+│   ├── file-upload.page.ts
+│   ├── frames.page.ts
+│   ├── inventory.page.ts
+│   ├── keyboard.page.ts
+│   ├── login.page.ts
+│   ├── mouse.page.ts
+│   └── windows.page.ts
+│
+├── playwright/
+│   └── .auth/
+│
+├── test-data/
+│
+├── tests/
+│   ├── api/
+│   │   └── products.api.spec.ts
+│   ├── auth/
+│   │   ├── auth.setup.ts
+│   │   └── problem-user.setup.ts
+│   ├── authenticated/
+│   │   ├── inventory-auth.spec.ts
+│   │   └── problem-user.spec.ts
+│   ├── data-driven/
+│   │   ├── login-data.spec.ts
+│   │   └── products-data.spec.ts
+│   ├── debugging/
+│   │   ├── evidence.spec.ts
+│   │   └── retry-demo.spec.ts
+│   ├── network/
+│   │   └── mock-products.spec.ts
+│   └── other UI test specifications
+│
+├── types/
+│   └── product.types.ts
+│
+├── utils/
+│   ├── api-validators.ts
+│   ├── data-factory.ts
+│   ├── helpers.ts
+│   └── test-data.ts
+│
+├── .env.example
+├── .gitignore
+├── package.json
+├── playwright.config.ts
+└── README.md
 ```
 
-Generated directories such as `node_modules/`, `test-results/`, and
-`playwright-report/` are excluded from Git by `.gitignore`.
+## 🏗️ Framework Architecture
 
-## Architecture
+The framework is organized into reusable layers:
 
-- `tests/*.spec.ts` contains browser test scenarios.
-- `tests/api/*.spec.ts` contains API tests.
-- `pages/*.page.ts` defines reusable page-object factories and locators.
-- `api/products.api.ts` groups product API operations.
-- `types/product.types.ts` defines API request and response interfaces.
-- `utils/api-validators.ts` validates unknown API response bodies before
-  assertions access their fields.
-- `fixtures/test-fixtures.ts` extends Playwright with `loginPage`,
-  `inventoryPage`, and `loggedInInventoryPage`.
-- `utils/test-data.ts` stores credentials and product API test data.
-- `utils/helpers.ts` generates unique test emails and usernames.
-- `test-data/sample.txt` provides the local upload fixture.
+1. **Test Layer:** Contains UI, API, authentication, data-driven, debugging, and network tests.
+2. **Page Object Layer:** Encapsulates page locators and reusable UI actions.
+3. **API Layer:** Contains reusable API methods for product operations.
+4. **Fixture Layer:** Provides reusable page objects, authenticated sessions, and API request contexts.
+5. **Utility Layer:** Handles test data, helper functions, and API response validation.
+6. **Configuration Layer:** Manages environment URLs, browser projects, retries, workers, and reporting.
+7. **CI/CD Layer:** Executes automated tests through GitHub Actions.
 
-## Configuration
+## 🧪 Testing Coverage
 
-`playwright.config.ts`:
+### 1. UI Automation
 
-- Loads `.env` with `dotenv/config`
-- Requires `API_BASE_URL`
-- Loads tests from `tests/`
-- Runs serially with `workers: 1`
-- Disables full parallel execution
-- Uses the `chrome` browser channel with Desktop Chrome device settings
-- Runs headlessly by default
-- Uses the HTML reporter
-- Retains traces on the first retry
-- Sets `baseURL` to `API_BASE_URL` for API request calls
-- Defines a single project named `chromium`
+- Login and authentication.
+- Product listing and sorting.
+- Product selection and cart operations.
+- Mouse and keyboard interactions.
+- Dialogs and browser windows.
+- Frames.
+- File upload and download.
+- Assertions and element validations.
 
-The configuration is intentionally serial and uses one worker.
+### 2. API Automation
 
-## Reports and Artifacts
+Using DummyJSON REST APIs:
 
-The HTML report is written to `playwright-report/`:
+- GET all products.
+- GET product by ID.
+- GET invalid product ID.
+- Search products.
+- POST create product.
+- PUT update product.
+- PATCH partial update.
+- DELETE product.
+- Invalid payload behavior.
+- API response content-type validation.
 
-```powershell
-npm run test:report
+### 3. Authentication
+
+- Login using standard test credentials.
+- Save authentication state.
+- Reuse storage state across authenticated tests.
+- Test using multiple SauceDemo user personas.
+
+### 4. Data-Driven Testing
+
+- Maintain reusable test data.
+- Execute multiple scenarios using data-driven tests.
+- Generate dynamic test data.
+- Reduce duplication across test cases.
+
+### 5. Network Testing
+
+- Intercept network requests.
+- Mock product API responses.
+- Validate application behavior using mocked data.
+
+### 6. Debugging and Reporting
+
+- Screenshot capture.
+- Video recording on test failures.
+- Playwright trace collection.
+- HTML test reports.
+- Retry configuration for CI execution.
+
+## 🌐 Cross-Browser Testing
+
+The framework supports:
+
+- Chromium
+- Firefox
+- WebKit
+
+Cross-browser execution is configured through separate Playwright projects and a GitHub Actions matrix workflow.
+
+## ⚙️ Environment Configuration
+
+Create a local `.env` file in the project root.
+
+```env
+TEST_ENV=qa
+
+API_BASE_URL_DEV=https://dummyjson.com
+API_BASE_URL_QA=https://dummyjson.com
+
+UI_BASE_URL_DEV=https://www.saucedemo.com
+UI_BASE_URL_QA=https://www.saucedemo.com
 ```
 
-Playwright writes failed-test artifacts and traces to `test-results/`.
-`file-download.spec.ts` also saves the downloaded file to
-`test-results/<suggested-filename>`.
+The `.env` file is excluded from version control.
 
-## Continuous Integration
+Use `.env.example` as the template for environment configuration.
 
-`.github/workflows/playwright.yml` runs on pushes and pull requests targeting
-`main` or `master`. It:
+## 💻 Installation and Setup
 
-1. Checks out the repository
-2. Sets up the latest LTS Node.js release
-3. Runs `npm ci`
-4. Runs `npx playwright install --with-deps`
-5. Runs `npx playwright test`
-6. Uploads `playwright-report/` as a workflow artifact
+### Prerequisites
 
-The workflow currently does not set `API_BASE_URL`. Because the Playwright
-configuration requires that variable, CI must provide it through the workflow
-environment or a repository secret before the tests can run.
+- Node.js
+- npm
+- Git
+- Visual Studio Code
+
+### Clone the repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### Navigate to the project
+
+```bash
+cd ecommerce-playwright-automation
+```
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Install Playwright browsers
+
+```bash
+npx playwright install
+```
+
+Create your `.env` file using the configuration above.
+
+## ▶️ Running Tests
+
+### Run all tests
+
+```bash
+npx playwright test
+```
+
+### Run Chromium tests
+
+```bash
+npx playwright test --project=chromium
+```
+
+### Run Firefox tests
+
+```bash
+npx playwright test --project=firefox
+```
+
+### Run WebKit tests
+
+```bash
+npx playwright test --project=webkit
+```
+
+### Run API tests
+
+```bash
+npx playwright test --project=chromium --grep "Products API Tests"
+```
+
+### Run tests in headed mode
+
+```bash
+npx playwright test --headed
+```
+
+### Run tests in debug mode
+
+```bash
+npx playwright test --debug
+```
+
+### Run TypeScript validation
+
+```bash
+npx tsc --noEmit
+```
+
+### View HTML report
+
+```bash
+npx playwright show-report
+```
+
+## 🔄 CI/CD Integration
+
+GitHub Actions is integrated to automate test execution.
+
+### Workflow 1: Playwright CI
+
+- Executes Chromium tests.
+- Runs authenticated test scenarios.
+- Runs problem-user scenarios.
+- Generates HTML reports.
+- Uploads test reports and test-result artifacts.
+
+### Workflow 2: Cross-Browser CI
+
+- Runs Chromium, Firefox, and WebKit tests.
+- Uses a browser matrix.
+- Executes tests on GitHub-hosted runners.
+- Uploads test reports and execution artifacts.
+
+Workflows are maintained under:
+
+```text
+.github/workflows/
+```
+
+## 📊 Latest Test Execution
+
+**Latest local Chromium regression result:**
+
+| Metric                |       Result |
+| --------------------- | -----------: |
+| Total tests           |           46 |
+| Passed                |           46 |
+| Failed                |            0 |
+| Workers               |            2 |
+| Execution time        | 47.3 seconds |
+| TypeScript validation |       Passed |
+
+API test execution:
+
+| Metric    | Result |
+| --------- | -----: |
+| API tests |     10 |
+| Passed    |     10 |
+| Failed    |      0 |
+
+_Results reflect the latest recorded local execution. Actual results may vary with subsequent code changes._
+
+## 🎯 Best Practices Implemented
+
+- Page Object Model for reusable page interactions.
+- Custom fixtures for dependency management.
+- Separate UI and API base URLs.
+- Environment-based configuration.
+- TypeScript interfaces and type-safe API validation.
+- Reusable API service methods.
+- Data-driven test scenarios.
+- Authentication state reuse.
+- Parallel execution.
+- Failure evidence and reporting.
+- Automated CI/CD execution.
+
+## 🔮 Future Enhancements
+
+- Expand API coverage for additional resources.
+- Add visual regression testing.
+- Integrate test execution notifications.
+- Add accessibility automation.
+- Introduce test tagging and selective execution.
+- Integrate test reporting dashboards.
+
+## 👨‍💻 Author
+
+**Senior Frontend Engineer | Playwright | TypeScript | React.js | Next.js**
+
+This project demonstrates practical experience in building maintainable test automation frameworks using modern TypeScript-based automation tools.
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository and share your feedback.

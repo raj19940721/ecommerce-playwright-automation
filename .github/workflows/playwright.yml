@@ -38,6 +38,8 @@ jobs:
           CI: true
           TEST_ENV: qa
           API_BASE_URL_QA: https://dummyjson.com
+          UI_BASE_URL_DEV: https://www.saucedemo.com
+          UI_BASE_URL_QA: https://www.saucedemo.com
 
       - name: Upload Playwright report
         if: always()

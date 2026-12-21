@@ -1,13 +1,17 @@
 {
   "name": "ecommerce-playwright-automation",
   "version": "1.0.0",
-  "description": "",
+  "description": "End-to-end E-commerce UI and API automation framework using Playwright, TypeScript, and GitHub Actions.",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test",
-    "test:headed": "npx playwright test --headed",
-    "test:debug": "npx playwright test --debug",
-    "test:report": "npx playwright show-report",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:chromium": "playwright test --project=chromium",
+    "test:auth": "playwright test --project=chromium-authenticated --project=chromium-problem-user",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.{js,ts,json,md}\""
   },
   "keywords": [],

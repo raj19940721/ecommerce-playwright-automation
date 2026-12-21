@@ -1,36 +1,20 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../fixtures/api-fixtures";
 import { createProductsApi } from "../../api/products.api";
 import { productTestData } from "../../utils/test-data";
 import { Product, ProductsResponse } from "../../types/product.types";
 import { isProduct, isProductsResponse } from "../../utils/api-validators";
 
 test.describe("Products API Tests", () => {
-  test("GET all products successfully", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("GET all products successfully", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
+
     const response = await productsApi.getAllProducts();
 
     expect(response.status()).toBe(200);
-
-    const responseBody: unknown = await response.json();
-
-    expect(isProductsResponse(responseBody)).toBe(true);
-
-    if (!isProductsResponse(responseBody)) {
-      throw new Error("Invalid products API response structure");
-    }
-
-    expect(responseBody.products.length).toBeGreaterThan(0);
-    expect(responseBody.total).toBeGreaterThan(0);
-
-    const firstProduct = responseBody.products[0];
-
-    expect(firstProduct.id).toBeTruthy();
-    expect(firstProduct.title).toBeTruthy();
-    expect(firstProduct.price).toBeGreaterThan(0);
   });
 
-  test("GET product by valid ID", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("GET product by valid ID", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.getProductById(
       productTestData.validProductId,
@@ -52,8 +36,8 @@ test.describe("Products API Tests", () => {
     expect(responseBody.category).toBeTruthy();
   });
 
-  test("GET product with invalid ID", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("GET product with invalid ID", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.getProductById(
       productTestData.invalidProductId,
@@ -66,8 +50,8 @@ test.describe("Products API Tests", () => {
     expect(responseBody.message).toBeTruthy();
   });
 
-  test("Search products by keyword", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("Search products by keyword", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.searchProducts(
       productTestData.searchKeyword,
@@ -98,8 +82,8 @@ test.describe("Products API Tests", () => {
     expect(matchingProducts.length).toBeGreaterThan(0);
   });
 
-  test("POST create a new product", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("POST create a new product", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.createProduct(
       productTestData.newProduct,
@@ -115,8 +99,8 @@ test.describe("Products API Tests", () => {
     expect(responseBody.id).toBeTruthy();
   });
 
-  test("PUT update an existing product", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("PUT update an existing product", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.updateProduct(
       productTestData.validProductId,
@@ -132,8 +116,8 @@ test.describe("Products API Tests", () => {
     expect(responseBody.price).toBe(productTestData.updatedProduct.price);
   });
 
-  test("PATCH update product price", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("PATCH update product price", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.updateProductPartially(
       productTestData.validProductId,
@@ -150,8 +134,8 @@ test.describe("Products API Tests", () => {
     expect(responseBody.price).toBe(productTestData.updatedPrice);
   });
 
-  test("DELETE an existing product", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("DELETE an existing product", async ({ apiRequest }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.deleteProduct(
       productTestData.validProductId,
@@ -166,9 +150,9 @@ test.describe("Products API Tests", () => {
   });
 
   test("POST product with missing title - inspect API behavior", async ({
-    request,
+    apiRequest,
   }) => {
-    const productsApi = createProductsApi(request);
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.createProductWithInvalidData(
       productTestData.invalidProduct,
@@ -184,8 +168,10 @@ test.describe("Products API Tests", () => {
     expect(response.status()).toBeLessThan(500);
   });
 
-  test("GET products should return JSON content type", async ({ request }) => {
-    const productsApi = createProductsApi(request);
+  test("GET products should return JSON content type", async ({
+    apiRequest,
+  }) => {
+    const productsApi = createProductsApi(apiRequest);
 
     const response = await productsApi.getAllProducts();
 

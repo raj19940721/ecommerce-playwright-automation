@@ -5,15 +5,26 @@ import { defineConfig, devices } from "@playwright/test";
 const testEnv = process.env.TEST_ENV ?? "qa";
 
 const environmentURLs = {
-  dev: process.env.API_BASE_URL_DEV,
-  qa: process.env.API_BASE_URL_QA,
+  dev: {
+    api: process.env.API_BASE_URL_DEV,
+    ui: process.env.UI_BASE_URL_DEV,
+  },
+  qa: {
+    api: process.env.API_BASE_URL_QA,
+    ui: process.env.UI_BASE_URL_QA,
+  },
 };
 
-const apiBaseURL = environmentURLs[testEnv as keyof typeof environmentURLs];
+const currentEnvironment =
+  environmentURLs[testEnv as keyof typeof environmentURLs];
 
-if (!apiBaseURL) {
-  throw new Error(`API URL is not configured for environment: ${testEnv}`);
+if (!currentEnvironment?.api || !currentEnvironment?.ui) {
+  throw new Error(
+    `API or UI URL is not configured for environment: ${testEnv}`,
+  );
 }
+
+const { ui: uiBaseURL } = currentEnvironment;
 
 export default defineConfig({
   testDir: "./tests",
@@ -28,7 +39,7 @@ export default defineConfig({
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
-    baseURL: apiBaseURL,
+    baseURL: uiBaseURL,
   },
 
   projects: [
@@ -70,7 +81,7 @@ export default defineConfig({
       },
     },
 
-    // 5. Authenticated Chromium tests
+    // 5. Standard-user authenticated tests
     {
       name: "chromium-authenticated",
       testMatch: /authenticated\/.*\.spec\.ts/,
@@ -82,6 +93,7 @@ export default defineConfig({
       dependencies: ["setup"],
     },
 
+    // 6. Problem-user authentication setup
     {
       name: "problem-user-setup",
       testMatch: /problem-user\.setup\.ts/,
@@ -90,6 +102,8 @@ export default defineConfig({
         ...(process.env.CI ? {} : { channel: "chrome" }),
       },
     },
+
+    // 7. Problem-user authenticated tests
     {
       name: "chromium-problem-user",
       testMatch: /authenticated\/problem-user\.spec\.ts/,
